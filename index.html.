@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tıklama Oyunu</title>
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:#111;
+        overflow:hidden;
+        font-family:Arial, sans-serif;
+        transition:0.3s;
+    }
+    h1{
+        color:white;
+        font-size:55px;
+        margin-bottom:50px;
+    }
+    .button{
+        width:260px;
+        height:260px;
+        border-radius:50%;
+        background:linear-gradient(145deg,#00bfff,#0066ff);
+        box-shadow:0 0 40px #00bfff;
+        cursor:pointer;
+        transition:0.1s;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:40px;
+        user-select:none;
+    }
+    .button:active{
+        transform:scale(0.95);
+    }
+    .message{
+        margin-top:40px;
+        color:gold;
+        font-size:50px;
+        font-weight:bold;
+        opacity:0;
+        transition:0.4s;
+        text-shadow:0 0 25px yellow;
+    }
+    .show{
+        opacity:1;
+        animation:flash 0.5s infinite alternate;
+    }
+    @keyframes flash{
+        from{
+            transform:scale(1);
+        }
+        to{
+            transform:scale(1.1);
+        }
+    }
+    .bright{
+        animation:screenFlash 0.4s;
+    }
+    @keyframes screenFlash{
+        0%{
+            background:white;
+        }
+        100%{
+            background:#111;
+        }
+    }
+</style>
+</head>
+<body>
+<h1 id="counter">0</h1>
+<div class="button" onclick="increase()">
+    BAS
+</div>
+<div class="message" id="message">
+    MÜKEMMEL!
+</div>
+<script>
+let count = 0;
+const milestones = [100, 500, 1000, 5000, 10000];
+function increase(){
+    count++;
+    document.getElementById("counter").innerText = count;
+    if(milestones.includes(count)){
+        const msg = document.getElementById("message");
+        msg.classList.add("show");
+        document.body.classList.add("bright");
+        setTimeout(()=>{
+            document.body.classList.remove("bright");
+        },400);
+        setTimeout(()=>{
+            msg.classList.remove("show");
+        },2500);
+    }
+}
+</script>
+</body>
+</html>
